@@ -3,9 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Unzip Project"]
-    types: [completed]
+  schedule:
+    - cron: "17 */6 * * *"
 permissions:
   contents: read
   pages: write
@@ -18,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: node fetch-feeds.mjs
       - run: npm install
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
