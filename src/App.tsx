@@ -134,7 +134,7 @@ const CATEGORY_TREE: { audience: Audience; groups: { group: string; subs: string
   ]},
   { audience: "Ladies", groups: [
     { group: "Foot Wear", subs: ["Sandle", "Shoes", "Khussa", "Slippers", "Sneakers", "Pumps", "Boots"] },
-    { group: "Dresses", subs: ["Kurti", "3 Piece Suit", "Abaya", "Pant", "Shirts"] },
+    { group: "Dresses", subs: ["Unstitched Suits", "Kurti", "3 Piece Suit", "Abaya", "Pant", "Shirts"] },
     { group: "Bags & Accessories", subs: ["Bags", "Watches", "Jewellery", "Makeup", "Fragrances"] },
   ]},
   { audience: "Kids", groups: [
@@ -216,7 +216,9 @@ export default function App() {
       .then((r) => (r.ok ? r.json() : []))
       .then((list: Product[]) => {
         if (!Array.isArray(list) || !list.length) return;
-        PRODUCTS = list;
+        const a = list.filter((p) => p.id.startsWith("mustafa:"));
+        const b = list.filter((p) => !p.id.startsWith("mustafa:"));
+        PRODUCTS = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
         setCart((c) => c.filter((l) => list.some((p) => p.id === l.id)));
         setFeedVersion((v) => v + 1);
       })
@@ -228,7 +230,7 @@ export default function App() {
     let list = PRODUCTS.filter((p) =>
       (menu === "All" || p.tags.includes(menu)) &&
       (audience === "All" || p.audience === audience) &&
-      (!sub || p.sub === sub || p.name.toLowerCase().includes(sub.toLowerCase().replace(/s$/, ""))) &&
+      (!sub || (sub === "Unstitched Suits" && p.id.startsWith("mustafa:")) || p.sub === sub || p.name.toLowerCase().includes(sub.toLowerCase().replace(/s$/, ""))) &&
       (!query.trim() || (p.name + " " + p.sub + " " + p.audience).toLowerCase().includes(query.trim().toLowerCase()))
     );
     if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
