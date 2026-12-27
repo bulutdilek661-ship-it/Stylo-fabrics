@@ -1,61 +1,28 @@
-name: Unzip Project
-
+name: Deploy to GitHub Pages
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - '*.zip'
-
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Unzip Project"]
+    types: [completed]
 permissions:
-  contents: write
-
+  contents: read
+  pages: write
+  id-token: write
 jobs:
-  unzip:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract zip files
-        run: |
-          shopt -s nullglob dotglob
-          zips=(*.zip)
-          if [ ${#zips[@]} -eq 0 ]; then
-            echo "No zip file found"
-            exit 0
-          fi
-
-          for z in "${zips[@]}"; do
-            tmp=$(mktemp -d)
-            unzip -q -o "$z" -d "$tmp"
-            rm -rf "$tmp/__MACOSX"
-
-            # If everything is inside one project folder, use its contents
-            src="$tmp"
-            items=("$tmp"/*)
-            if [ ${#items[@]} -eq 1 ] && [ -d "${items[0]}" ]; then
-              d="${items[0]}"
-              if [ -f "$d/package.json" ] || [ -f "$d/index.html" ] || [ -f "$d/README.md" ]; then
-                src="$d"
-              fi
-            fi
-
-            rsync -a \
-              --exclude '.git/' \
-              --exclude '.github/workflows/' \
-              --exclude 'node_modules/' \
-              --include '.env.example' \
-              --exclude '.env' \
-              --exclude '.env.*' \
-              "$src"/ ./
-
-            rm -f "$z"
-            rm -rf "$tmp"
-          done
-
-      - name: Commit and push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Extract zip files"
-          git push
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
