@@ -1,7 +1,7 @@
 // Supplier products lata hai aur public/products.json banata hai
 import { mkdir, writeFile } from "node:fs/promises";
 
-const PROFIT = 2000, MAX = 1000; // har supplier se zyada se zyada MAX products
+const PROFIT = 1000, MAX = 1000; // har supplier se zyada se zyada MAX products
 const LIVE = "https://bulutdilek661-ship-it.github.io/Stylo-fabrics/products.json";
 const clean = (v) => String(v ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#8211;/g, "-").replace(/\s+/g, " ").trim();
 const uniq = (a) => [...new Set(a.map(clean).filter((s) => s && s !== "Default Title"))];
