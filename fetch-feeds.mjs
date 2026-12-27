@@ -48,10 +48,12 @@ async function stylo() {
   return out.slice(0, MAX);
 }
 
-async function mustafa() {
+const WOO = "https://mustafakhattakfabrics.com/wp-json/wc/store/v1/products";
+
+async function woo(query, max) {
   const out = [];
-  for (let page = 1; page <= 20 && out.length < MAX; page++) {
-    const list = await get("https://mustafakhattakfabrics.com/wp-json/wc/store/v1/products?per_page=100&page=" + page);
+  for (let page = 1; page <= 20 && out.length < max; page++) {
+    const list = await get(WOO + "?per_page=100&page=" + page + query);
     for (const p of list) {
       if (p.is_in_stock === false || p.is_purchasable === false) continue;
       const div = 10 ** (p.prices?.currency_minor_unit ?? 2);
@@ -63,7 +65,25 @@ async function mustafa() {
     }
     if (list.length < 100) break;
   }
-  return out.slice(0, MAX);
+  return out.slice(0, max);
+}
+
+// Is category ke products "3 Piece Suit" mein dikhte hain
+async function threePiece() {
+  const cats = await get(WOO + "/categories?per_page=100");
+  const cat = cats.find((c) => c.slug === "bareeze-karandi-3pc");
+  if (!cat) throw new Error("category bareeze-karandi-3pc nahi mili");
+  const items = await woo("&category=" + cat.id, MAX);
+  console.log("::notice::3 Piece Suit: " + items.length + " products");
+  return items.map((p) => ({ ...p, audience: "Ladies", group: "Dresses", sub: "3 Piece Suit",
+    tags: p.old ? ["Apparels", "Sale"] : ["Apparels"] }));
+}
+
+async function mustafa() {
+  const three = await threePiece().catch((e) => { console.log("::warning::3 piece feed fail: " + e.message); return []; });
+  const ids = new Set(three.map((p) => p.id));
+  const rest = (await woo("", MAX)).filter((p) => !ids.has(p.id));
+  return [...three, ...rest];
 }
 
 // Koi supplier fail ho to us ke purane products rakhe jate hain
