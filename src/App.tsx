@@ -38,7 +38,7 @@ const MENU = ["Sale", "Shoes", "Apparels", "Bags", "Accessories", "Kids"];
 
 // Har item par Rs.2000 profit add hai (double shipping cover karne ke liye).
 // Neeche wali prices base prices hain, customer ko base + 2000 dikhega.
-const PROFIT = 2000;
+const PROFIT = 1000;
 const PRODUCTS_BASE: Product[] = [
   { id: "khussa", name: "Embroidered Leather Khussa for Women", audience: "Ladies", group: "Foot Wear", sub: "Khussa", price: 1199, old: 2400, sizes: ["36", "37", "38", "39", "40", "41"], tags: ["Sale", "Online Exclusive", "Shoes", "Summer"], img: khussaImg, tile: "#ffe3f1", note: "Rang-birangi karhai, naram sole — mehndi aur Eid ke liye best." },
   { id: "peshawari", name: "Brown Leather Peshawari Chappal", audience: "Men", group: "Foot Wear", sub: "Peshawari Chapli", price: 2499, old: 3999, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes", "Summer"], img: peshawariImg, tile: "#f3e2cf", note: "Asli leather, mazboot silai — roz ke istemal ke liye." },
