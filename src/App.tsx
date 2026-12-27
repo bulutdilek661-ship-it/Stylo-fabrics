@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Search, ShoppingBag, Menu, X, Facebook, Instagram, Youtube, Linkedin,
   Plus, Minus, Trash2, Eye, Shirt, Footprints, Glasses, Sparkles, Check, Mail,
@@ -119,7 +119,7 @@ const PRODUCTS_BASE: Product[] = [
 ];
 
 // Customer wali price = base price + Rs.2000 profit (har item par)
-const PRODUCTS: Product[] = PRODUCTS_BASE.map((p) => ({
+let PRODUCTS: Product[] = PRODUCTS_BASE.map((p) => ({
   ...p,
   price: p.price + PROFIT,
   old: p.old ? p.old + PROFIT : undefined,
@@ -209,18 +209,33 @@ export default function App() {
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [ordersError, setOrdersError] = useState("");
 
+  const [feedVersion, setFeedVersion] = useState(0);
+  const [limit, setLimit] = useState(40);
+  useEffect(() => {
+    fetch("./products.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: Product[]) => {
+        if (!Array.isArray(list) || !list.length) return;
+        PRODUCTS = list;
+        setCart((c) => c.filter((l) => list.some((p) => p.id === l.id)));
+        setFeedVersion((v) => v + 1);
+      })
+      .catch(() => {});
+  }, []);
+  useEffect(() => setLimit(40), [menu, audience, sub, query, sort]);
+
   const filtered = useMemo(() => {
     let list = PRODUCTS.filter((p) =>
       (menu === "All" || p.tags.includes(menu)) &&
       (audience === "All" || p.audience === audience) &&
-      (!sub || p.sub === sub) &&
+      (!sub || p.sub === sub || p.name.toLowerCase().includes(sub.toLowerCase().replace(/s$/, ""))) &&
       (!query.trim() || (p.name + " " + p.sub + " " + p.audience).toLowerCase().includes(query.trim().toLowerCase()))
     );
     if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
     if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
     if (sort === "discount") list = [...list].sort((a, b) => ((b.old ?? b.price) - b.price) - ((a.old ?? a.price) - a.price));
     return list;
-  }, [menu, audience, sub, query, sort]);
+  }, [menu, audience, sub, query, sort, feedVersion]);
 
   const cartCount = cart.reduce((s, l) => s + l.qty, 0);
   const cartTotal = cart.reduce((s, l) => s + (PRODUCTS.find((p) => p.id === l.id)?.price ?? 0) * l.qty, 0);
@@ -479,7 +494,7 @@ export default function App() {
             </div>
           ) : (
             <div className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 xl:grid-cols-5">
-              {filtered.map((p, i) => {
+              {filtered.slice(0, limit).map((p, i) => {
                 const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
                 const chosen = sizes[p.id] ?? p.sizes?.[0];
                 return (
@@ -527,9 +542,13 @@ export default function App() {
             </div>
           )}
 
+          {filtered.length > limit && (
+            <button onClick={() => setLimit(limit + 40)} className="mx-auto mt-8 block rounded-full bg-[var(--pink)] px-6 py-2.5 font-bold text-white">Aur products dikhayein</button>
+          )}
+
           {/* Showing + progress — pic style */}
           <div className="mt-12">
-            <p className="text-center text-sm text-[var(--muted)]">Showing {filtered.length} of {PRODUCTS.length} total</p>
+            <p className="text-center text-sm text-[var(--muted)]">Showing {Math.min(limit, filtered.length)} of {PRODUCTS.length} total</p>
             <div className="mx-auto mt-3 h-1.5 max-w-md overflow-hidden rounded-full bg-[var(--pink-soft)]">
               <div className="h-full rounded-full bg-[var(--pink)] transition-all" style={{ width: Math.max(8, Math.round((filtered.length / PRODUCTS.length) * 100)) + "%" }} />
             </div>
