@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bulutdilek661-ship-it.github.io/Stylo-fabrics/sitemap.xml

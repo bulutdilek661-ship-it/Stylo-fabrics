@@ -16,12 +16,12 @@ function make(id, name, cats, price, regular, sizes, img, url) {
   if (!(price > 0)) return null;
   const text = (name + " " + cats.join(" ")).toLowerCase();
   const audience = /\b(kids?|children|boys?|girls?)\b/.test(text) ? "Kids" : /\b(men|mens|male|gents)\b/.test(text) ? "Men" : "Ladies";
-  const group = /shoe|sandal|slipper|chappal|chapal|boot|heel|khussa|footwear|sneaker|pump/.test(text) ? "Foot Wear"
+  const group = /shoe|sandal|slipper|chappal|chapal|boot|heel|khussa|footwear|sneaker|pump/.test(text) ? "Footwear"
     : /\b(bags?|handbags?|backpack|purse|clutch)\b/.test(text) ? "Bags"
     : /\b(watch(es)?|jewell?ery|bracelet|necklace|rings?|earrings?|belts?|wallets?|caps?|sunglass(es)?|accessor\w*)\b/.test(text) ? "Accessories"
     : /cream|makeup|lipstick|perfume|fragrance|attar|cosmetic/.test(text) ? "Cosmetics" : "Dresses";
   const sale = regular > price;
-  const tags = [{ "Foot Wear": "Shoes", Dresses: "Apparels", Bags: "Bags", Accessories: "Accessories", Cosmetics: "Accessories" }[group]];
+  const tags = [{ "Footwear": "Shoes", Dresses: "Apparels", Bags: "Bags", Accessories: "Accessories", Cosmetics: "Accessories" }[group]];
   if (sale) tags.push("Sale");
   if (audience === "Kids") tags.push("Kids");
   const s = uniq(sizes);
