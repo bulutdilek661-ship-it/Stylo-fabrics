@@ -155,8 +155,31 @@ const TOP_NAV: { label: string; value: string; tone: "pink" | "light" | "ink" }[
   { label: "Kids", value: "Kids", tone: "pink" },
 ];
 
-const INFO_LINKS = ["Online Order Tracking", "Size Chart", "Shipping Policy", "Returns & Exchange Policy", "Discount Policy", "Privacy Policy", "FAQs"];
-const ABOUT_LINKS = ["Our Story", "Career@Seeman Stylo", "Contact Us", "Blogs", "Terms of Service", "Store Locations"];
+const INFO_LINKS: { label: string; page: string }[] = [
+  { label: "Online Order Tracking", page: "tracking" },
+  { label: "Size Chart", page: "size-chart" },
+  { label: "Shipping Policy", page: "shipping" },
+  { label: "Returns & Exchange Policy", page: "returns" },
+  { label: "Payment Methods", page: "payment" },
+  { label: "Discount Policy", page: "discount" },
+  { label: "Privacy Policy", page: "privacy" },
+  { label: "FAQs", page: "faqs" },
+];
+const ABOUT_LINKS: { label: string; page: string }[] = [
+  { label: "Our Story", page: "our-story" },
+  { label: "Career@Seeman Stylo", page: "" },
+  { label: "Contact Us", page: "contact" },
+  { label: "Blogs", page: "" },
+  { label: "Terms of Service", page: "terms" },
+  { label: "Store Locations", page: "store-locations" },
+];
+
+// Owner ki di hui payment maloomat — sirf payment page aur checkout par dikhayein
+const PAYMENTS = [
+  { name: "EasyPaisa", number: "03414006443" },
+  { name: "UPaisa", number: "03356344646" },
+  { name: "SadaPay", number: "03414006443" },
+];
 
 const rs = (n: number) => "Rs." + n.toLocaleString("en-PK");
 
@@ -187,6 +210,20 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 type CartLine = { key: string; id: string; size: string; qty: number };
+
+// Hash routes: #/product/<id> har product ka apna shareable link, #/shipping waghera policy pages
+type Route = { kind: "home" } | { kind: "product"; id: string } | { kind: "page"; page: string };
+const POLICY_PAGES = ["shipping", "returns", "payment", "contact", "faqs", "our-story", "tracking", "size-chart", "store-locations", "discount", "privacy", "terms"];
+function parseHash(): Route {
+  if (typeof window === "undefined") return { kind: "home" };
+  const h = window.location.hash;
+  if (h.startsWith("#/product/")) {
+    try { return { kind: "product", id: decodeURIComponent(h.slice("#/product/".length)) }; } catch { return { kind: "home" }; }
+  }
+  if (h.startsWith("#/") && POLICY_PAGES.includes(h.slice(2))) return { kind: "page", page: h.slice(2) };
+  return { kind: "home" };
+}
+const productUrl = (id: string) => window.location.origin + window.location.pathname + "#/product/" + encodeURIComponent(id);
 
 function TileIcon({ group, small }: { group: string; small?: boolean }) {
   const cls = (small ? "h-8 w-8" : "h-16 w-16") + " text-[var(--pink)] opacity-70";
@@ -225,6 +262,8 @@ export default function App() {
   const [feedVersion, setFeedVersion] = useState(0);
   const [catalogReady, setCatalogReady] = useState(false);
   const [ownerMode, setOwnerMode] = useState(() => typeof window !== "undefined" && window.location.hash === "#owner");
+  const [route, setRoute] = useState<Route>(() => parseHash());
+  const [prodQty, setProdQty] = useState(1);
   const [limit, setLimit] = useState(40);
   useEffect(() => {
     fetch("./products.json", { cache: "no-store" })
@@ -244,10 +283,31 @@ export default function App() {
   }, []);
   useEffect(() => setLimit(40), [menu, audience, sub, query, sort]);
   useEffect(() => {
-    const onHash = () => setOwnerMode(window.location.hash === "#owner");
+    const onHash = () => { setOwnerMode(window.location.hash === "#owner"); setRoute(parseHash()); };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
+  useEffect(() => { setProdQty(1); window.scrollTo({ top: 0 }); }, [route]);
+  // Product/page ke hisaab se title aur meta description badlein
+  useEffect(() => {
+    const homeTitle = "Seeman Stylo — Ladies Suits, Shoes & Bags Online in Pakistan | Cash on Delivery";
+    const homeDesc = "Seeman Stylo par ladies unstitched suits, 3 piece suits, khussa, shoes, bags aur accessories online khareedein. Free delivery, Cash on Delivery poore Pakistan mein — WhatsApp par order karein: 03414006443.";
+    let title = homeTitle, desc = homeDesc;
+    if (route.kind === "product") {
+      const p = PRODUCTS.find((x) => x.id === route.id);
+      if (p) {
+        title = p.name + " — " + rs(p.price) + " | Seeman Stylo";
+        desc = p.name + " sirf " + rs(p.price) + " mein. Free delivery poore Pakistan mein, 4 din mein delivery, Cash on Delivery available. Seeman Stylo se WhatsApp par order karein.";
+      }
+    } else if (route.kind === "page") {
+      const names: Record<string, string> = { shipping: "Shipping & Delivery", returns: "Returns & Exchange", payment: "Payment Methods", contact: "Contact Us", faqs: "FAQs", "our-story": "Our Story", tracking: "Order Tracking", "size-chart": "Size Chart", "store-locations": "Store Locations", discount: "Discount Policy", privacy: "Privacy Policy", terms: "Terms of Service" };
+      title = (names[route.page] || "Seeman Stylo") + " | Seeman Stylo";
+      desc = "Seeman Stylo — free delivery poore Pakistan mein, 4 din mein delivery, Cash on Delivery aur 1 haftay mein exchange/wapsi.";
+    }
+    document.title = title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", desc);
+  }, [route, feedVersion, catalogReady]);
 
   const filtered = useMemo(() => {
     let list = PRODUCTS.filter((p) =>
@@ -289,19 +349,34 @@ export default function App() {
       const p = PRODUCTS.find((x) => x.id === l.id);
       return p ? "• " + p.name + " (Size: " + l.size + ") × " + l.qty + " = " + rs(p.price * l.qty) : "";
     }).filter(Boolean).join("\n");
-    return "Assalam-o-Alaikum! Mujhe ye order karna hai:\n\n" + lines + "\n\nDelivery: Rs.250\nTotal: " + rs(cartTotal + 250) + "\n\n— Seeman Stylo website se";
+    return "Assalam-o-Alaikum! Mujhe ye order karna hai:\n\n" + lines + "\n\nDelivery: FREE\nTotal: " + rs(cartTotal) + "\n\n— Seeman Stylo website se";
   }
 
-  function pickMenu(m: string) { setMenu(m); setSub(""); setAudience(m === "Kids" ? "Kids" : "All"); setSidebarOpen(false); }
-  function pickSub(a: Audience, s: string) { setAudience(a); setSub(s); setMenu("All"); setSidebarOpen(false); }
-  function addToCart(p: Product) {
+  function goHome() { if (route.kind !== "home") { window.location.hash = ""; setRoute({ kind: "home" }); } }
+  function openProduct(id: string) { window.location.hash = "#/product/" + encodeURIComponent(id); setRoute({ kind: "product", id }); }
+  function openPage(page: string) { window.location.hash = "#/" + page; setRoute({ kind: "page", page }); }
+  function pickMenu(m: string) { goHome(); setMenu(m); setSub(""); setAudience(m === "Kids" ? "Kids" : "All"); setSidebarOpen(false); }
+  function pickSub(a: Audience, s: string) { goHome(); setAudience(a); setSub(s); setMenu("All"); setSidebarOpen(false); }
+  function addToCart(p: Product, qty = 1) {
     const size = sizes[p.id] ?? p.sizes?.[0] ?? "Standard";
     const key = p.id + "|" + size;
     setCart((c) => {
       const found = c.find((l) => l.key === key);
-      return found ? c.map((l) => l.key === key ? { ...l, qty: l.qty + 1 } : l) : [...c, { key, id: p.id, size, qty: 1 }];
+      return found ? c.map((l) => l.key === key ? { ...l, qty: l.qty + qty } : l) : [...c, { key, id: p.id, size, qty }];
     });
     setToast(p.name + " (" + size + ") cart mein add ho gaya ✓");
+  }
+  async function shareProduct(p: Product) {
+    const url = productUrl(p.id);
+    const text = p.name + " — " + rs(p.price) + " · Free delivery, Cash on Delivery · Seeman Stylo";
+    try {
+      if (navigator.share) { await navigator.share({ title: p.name, text, url }); return; }
+      await navigator.clipboard.writeText(url);
+      setToast("Product ka link copy ho gaya ✓");
+    } catch (e) {
+      try { await navigator.clipboard.writeText(url); setToast("Product ka link copy ho gaya ✓"); }
+      catch { setToast("Link copy nahi ho saka: " + url); }
+    }
   }
   async function subscribe() {
     const value = email.trim();
@@ -347,6 +422,240 @@ export default function App() {
     }
   }
 
+  // ---- Product info page (#/product/<id>) ----
+  function renderProduct(id: string) {
+    const back = (
+      <button onClick={() => { goHome(); }} className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-extrabold ring-1 ring-[var(--line)] hover:ring-[var(--pink)]">
+        <ArrowLeft className="h-4 w-4" /> Wapas shopping par
+      </button>
+    );
+    if (!catalogReady) return (
+      <div className="pt-2">{back}
+        <div className="mt-6 rounded-2xl bg-white p-8 text-center ring-1 ring-[var(--line)]" role="status">
+          <p className="text-lg font-bold">Product load ho raha hai…</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--muted)]">Ek lamha rukain.</p>
+        </div>
+      </div>
+    );
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p) return (
+      <div className="pt-2">{back}
+        <div className="mt-6 rounded-2xl bg-white p-8 text-center ring-1 ring-[var(--line)]">
+          <p className="text-lg font-bold">Ye product nahi mila.</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--muted)]">Ho sakta hai ye item khatam ho gaya ho. Baqi products dekhein ya WhatsApp par poochein.</p>
+          <a href={WA_GENERAL} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 font-extrabold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp par poochein</a>
+        </div>
+      </div>
+    );
+    const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+    const chosen = sizes[p.id] ?? p.sizes?.[0];
+    const related = PRODUCTS.filter((x) => x.id !== p.id && x.audience === p.audience && (x.sub === p.sub || x.group === p.group)).slice(0, 8);
+    return (
+      <div className="pt-2">
+        {back}
+        <div className="pop mt-4 grid gap-5 rounded-3xl bg-white p-4 ring-1 ring-[var(--line)] sm:p-6 md:grid-cols-2">
+          <div className="relative overflow-hidden rounded-2xl" style={{ background: p.tile }}>
+            {p.old && <span className="absolute right-0 top-0 z-10 rounded-bl-lg bg-[var(--pink)] px-2.5 py-1 text-xs font-black text-white">-{off}% OFF</span>}
+            {p.img ? <img src={p.img} alt={p.name} className="aspect-square w-full object-cover" /> :
+              <div className="flex aspect-square w-full flex-col items-center justify-center gap-2 p-6 text-center">
+                <TileIcon group={p.group} />
+                <span className="font-extrabold uppercase tracking-widest text-[var(--muted)] [overflow-wrap:anywhere]">{p.sub}</span>
+              </div>}
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--pink)]">{p.audience} · {p.group}{p.sub ? " · " + p.sub : ""}</p>
+            <h1 className="mt-1.5 text-2xl font-black leading-tight [overflow-wrap:anywhere] sm:text-3xl">{p.name}</h1>
+            <p className="mt-3 flex flex-wrap items-baseline gap-x-2.5">
+              {p.old && <span className="text-lg font-bold text-[var(--red)] line-through">{rs(p.old)}</span>}
+              <span className="text-3xl font-black text-[var(--green)]">{rs(p.price)}</span>
+              {off > 0 && <span className="font-extrabold text-[var(--pink)]">Save {off}%</span>}
+            </p>
+            <p className="mt-1 text-sm font-bold text-[var(--green)]">Delivery bilkul FREE — jo price hai, wohi deni hai.</p>
+            {p.note && <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{p.note}</p>}
+            <ul className="mt-3 space-y-1 text-sm font-semibold">
+              <li>Category: {p.audience} — {p.group}{p.sub ? " / " + p.sub : ""}</li>
+              {p.sizes && p.sizes.length > 0 && <li>Available sizes: {p.sizes.join(", ")}</li>}
+            </ul>
+            {p.sizes && p.sizes.length > 0 && (
+              <>
+                <p className="mt-4 text-sm font-extrabold">Size choose karein:</p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {p.sizes.map((s) => (
+                    <button key={s} onClick={() => setSizes((v) => ({ ...v, [p.id]: s }))} aria-pressed={chosen === s}
+                      className={`min-w-11 border px-3 py-2 font-bold ${chosen === s ? "border-[var(--pink)] bg-[var(--pink)] text-white" : "border-[var(--line)] bg-white hover:border-[var(--pink)]"}`}>{s}</button>
+                  ))}
+                </div>
+              </>
+            )}
+            <div className="mt-4 flex items-center gap-3">
+              <p className="text-sm font-extrabold">Quantity:</p>
+              <div className="flex items-center gap-2">
+                <button aria-label="Quantity kam karein" onClick={() => setProdQty((q) => Math.max(1, q - 1))} className="rounded-full p-1.5 ring-1 ring-[var(--line)] hover:ring-[var(--pink)]"><Minus className="h-4 w-4" /></button>
+                <span className="min-w-6 text-center text-lg font-black">{prodQty}</span>
+                <button aria-label="Quantity barhayein" onClick={() => setProdQty((q) => Math.min(20, q + 1))} className="rounded-full p-1.5 ring-1 ring-[var(--line)] hover:ring-[var(--pink)]"><Plus className="h-4 w-4" /></button>
+              </div>
+              <p className="text-sm font-bold text-[var(--muted)]">Total: <span className="text-[var(--green)]">{rs(p.price * prodQty)}</span></p>
+            </div>
+            <button onClick={() => addToCart(p, prodQty)} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--pink)] py-3.5 font-extrabold uppercase tracking-wide text-white hover:bg-[var(--pink-dark)]">
+              <ShoppingBag className="h-5 w-5" /> Add to Cart
+            </button>
+            <a href={waUrl(productWaText(p) + "\nQuantity: " + prodQty + "\nProduct link: " + productUrl(p.id))} target="_blank" rel="noopener"
+              className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 font-extrabold uppercase tracking-wide text-white transition hover:bg-[#1eb856]">
+              <WhatsAppIcon className="h-5 w-5" /> WhatsApp par Order Karein
+            </a>
+            <button onClick={() => shareProduct(p)} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full py-3 font-extrabold uppercase tracking-wide ring-2 ring-[var(--ink)] transition hover:ring-[var(--pink)] hover:text-[var(--pink)]">
+              🔗 Share / Link Copy Karein
+            </button>
+            <div className="mt-5 grid grid-cols-2 gap-2 text-[13px] font-bold">
+              <div className="rounded-2xl bg-[var(--pink-soft)] p-3"><Truck className="mb-1 h-5 w-5 text-[var(--pink)]" />Free Delivery<br /><span className="font-semibold text-[var(--muted)]">4 din mein, poore Pakistan</span></div>
+              <div className="rounded-2xl bg-[var(--pink-soft)] p-3"><ShieldCheck className="mb-1 h-5 w-5 text-[var(--pink)]" />Cash on Delivery<br /><span className="font-semibold text-[var(--muted)]">Paisay delivery par dein</span></div>
+              <div className="rounded-2xl bg-[var(--pink-soft)] p-3"><RefreshCcw className="mb-1 h-5 w-5 text-[var(--pink)]" />Exchange / Wapsi<br /><span className="font-semibold text-[var(--muted)]">1 haftay ke andar</span></div>
+              <button onClick={() => openPage("payment")} className="rounded-2xl bg-[var(--pink-soft)] p-3 text-left"><BadgePercent className="mb-1 h-5 w-5 text-[var(--pink)]" />Payment Methods<br /><span className="font-semibold text-[var(--muted)]">COD, EasyPaisa, UPaisa, SadaPay — tafseel dekhein →</span></button>
+            </div>
+          </div>
+        </div>
+        {related.length > 0 && (
+          <section className="mt-10">
+            <h2 className="font-display text-2xl font-black">Isi category ke aur products</h2>
+            <div className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4">
+              {related.map((r) => (
+                <article key={r.id} className="group flex flex-col">
+                  <button onClick={() => openProduct(r.id)} className="relative block overflow-hidden rounded-xl text-left" style={{ background: r.tile }} aria-label={r.name + " ki tafseel dekhein"}>
+                    {r.img ? <img src={r.img} alt={r.name} loading="lazy" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" /> :
+                      <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-3 text-center"><TileIcon group={r.group} /><span className="text-sm font-extrabold uppercase tracking-widest text-[var(--muted)]">{r.sub}</span></div>}
+                  </button>
+                  <button onClick={() => openProduct(r.id)} className="mt-2 text-center text-xs font-semibold uppercase leading-snug tracking-[0.1em] [overflow-wrap:anywhere] hover:text-[var(--pink)]">{r.name}</button>
+                  <p className="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-2 text-sm">
+                    {r.old && <span className="font-bold text-[var(--red)] line-through">{rs(r.old)}</span>}
+                    <span className="font-extrabold text-[var(--green)]">{rs(r.price)}</span>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  // ---- Policy / info pages (#/shipping, #/payment, ...) ----
+  function renderPolicy(page: string) {
+    const waBtn = (
+      <a href={WA_GENERAL} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-extrabold uppercase tracking-wide text-white transition hover:bg-[#1eb856]">
+        <WhatsAppIcon className="h-5 w-5" /> WhatsApp par baat karein
+      </a>
+    );
+    const contactLines = (
+      <ul className="mt-2 space-y-1.5 font-semibold">
+        <li>WhatsApp / Call: <a href={WA_GENERAL} target="_blank" rel="noopener" className="font-extrabold text-[#128C4B] underline">{SHOP.phoneDisplay}</a></li>
+        <li>Phone: <a href={SHOP.phoneHref} className="font-extrabold text-[var(--pink)] underline">{SHOP.phoneDisplay}</a></li>
+        <li>Email: <a href={"mailto:" + SHOP.email} className="font-extrabold text-[var(--pink)] underline [overflow-wrap:anywhere]">{SHOP.email}</a></li>
+        <li>Instagram: <a href={SHOP.instagram} target="_blank" rel="noopener" className="font-extrabold text-[var(--pink)] underline">{SHOP.instagramHandle}</a></li>
+      </ul>
+    );
+    const catalogSizes = Array.from(new Set(PRODUCTS.flatMap((p) => p.sizes ?? []))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const pages: Record<string, { title: string; intro: string; body: any }> = {
+      shipping: { title: "Shipping & Delivery", intro: "Delivery bilkul FREE hai — jo price product par likhi hai, bas wohi deni hai.", body: (<>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><b>Delivery charges: FREE.</b> Koi extra delivery fees nahi — product ki price hi total hai.</li>
+          <li><b>Delivery time: 4 din.</b> Order confirm honay ke baad parcel 4 din mein aap tak pohanch jata hai.</li>
+          <li><b>Poore Pakistan mein delivery</b> hoti hai — har sheher, har ilaqa.</li>
+          <li>Parcel <b>Dera Ismail Khan</b> se bheja jata hai, <b>TCS, LCS</b> waghera mashhoor courier companies ke zariye.</li>
+          <li>Cash on Delivery available hai — paisay parcel milne par dein.</li>
+        </ul>{waBtn}</>) },
+      returns: { title: "Returns & Exchange", intro: "Size ya product ka masla ho to fikar na karein — 1 haftay ke andar exchange/wapsi ho jati hai.", body: (<>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Exchange ya wapsi <b>1 haftay (7 din) ke andar</b> kar sakte hain.</li>
+          <li>Exchange/wapsi ke liye WhatsApp par rabta karein: <a href={WA_GENERAL} target="_blank" rel="noopener" className="font-extrabold text-[#128C4B] underline">{SHOP.phoneDisplay}</a> — apna naam, order ki tafseel aur masla likh dein, hum guide kar dein ge.</li>
+          <li>Product waisa hi rakhein jaisa mila tha, taake exchange asaan ho.</li>
+        </ul>{waBtn}</>) },
+      payment: { title: "Payment Methods", intro: "Paisay dena asaan hai — Cash on Delivery bhi hai aur mobile payment bhi. Delivery FREE hai, extra charges koi nahi.", body: (<>
+        <div className="space-y-3">
+          <div className="rounded-2xl bg-[var(--pink-soft)] p-4">
+            <p className="font-black">💵 Cash on Delivery (COD)</p>
+            <p className="mt-1 text-sm font-semibold text-[var(--muted)]">Pehle parcel check karein, phir paisay dein. Ye sab se asaan tareeqa hai.</p>
+          </div>
+          {PAYMENTS.map((pay) => (
+            <div key={pay.name} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl ring-1 ring-[var(--line)] p-4">
+              <p className="font-black">{pay.name}</p>
+              <p className="text-lg font-black tracking-wide text-[var(--pink-dark)]">{pay.number}</p>
+            </div>
+          ))}
+          <p className="text-sm font-semibold text-[var(--muted)]">Mobile payment karne ke baad screenshot WhatsApp par bhej dein taake order jald confirm ho jaye.</p>
+        </div>{waBtn}</>) },
+      contact: { title: "Contact Us", intro: "Sawal ho, order karna ho ya koi masla ho — hum se rabta karein, jawab milega.", body: (<>{contactLines}{waBtn}</>) },
+      faqs: { title: "FAQs — Aam Sawal", intro: "Aksar pooche janay walay sawalon ke jawab.", body: (<>
+        <div className="space-y-4">
+          {[
+            ["Delivery free hai?", "Ji haan, delivery bilkul FREE hai. Jo price product par likhi hai, bas wohi deni hai — koi extra charges nahi."],
+            ["Delivery kitne din mein milegi?", "Order confirm honay ke baad 4 din mein parcel aap tak pohanch jata hai. Parcel Dera Ismail Khan se TCS, LCS waghera courier se bheja jata hai."],
+            ["Cash on Delivery (COD) hai?", "Ji haan. Paisay parcel milne par dein. Is ke ilawa EasyPaisa, UPaisa aur SadaPay se bhi payment kar sakte hain — numbers Payment Methods page par hain."],
+            ["Exchange ya wapsi ho sakti hai?", "Ji haan, 1 haftay ke andar exchange/wapsi ho jati hai. WhatsApp par rabta karein: " + SHOP.phoneDisplay],
+            ["Order kaise karein?", "Product par click kar ke size choose karein, phir Add to Cart ya WhatsApp Order dabayein. Ya seedha WhatsApp par product ka naam bhej dein: " + SHOP.phoneDisplay],
+            ["Kya poore Pakistan mein delivery hoti hai?", "Ji haan, poore Pakistan mein delivery hoti hai."],
+          ].map(([q, a]) => (
+            <div key={q} className="rounded-2xl ring-1 ring-[var(--line)] p-4">
+              <p className="font-black">{q}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-[var(--muted)]">{a}</p>
+            </div>
+          ))}
+        </div>{waBtn}</>) },
+      "our-story": { title: "Our Story", intro: "Seeman Stylo — Shop Smart, Live Better.", body: (<>
+        <p className="leading-relaxed">Seeman Stylo ek online shopping store hai jahan ladies suits, shoes, bags aur accessories ghar baithe milte hain. Humara maqsad simple hai: achi cheez, saaf price aur asaan order — baghair bazaar ke chakkar ke.</p>
+        <p className="mt-3 leading-relaxed">Har order Dera Ismail Khan se poore Pakistan mein bheja jata hai, delivery bilkul free hai, aur Cash on Delivery ki sahulat hai taake aap pehle product check kar ke phir paisay dein.</p>
+        {waBtn}</>) },
+      tracking: { title: "Order Tracking", intro: "Apne order ki maloomat WhatsApp par asani se mil jati hai.", body: (<>
+        <p className="leading-relaxed">Order ki halat janne ke liye WhatsApp par apna <b>order number</b> (ya naam aur mobile number jo order mein diya tha) bhej dein. Hum aap ko bata dein ge ke parcel kahan tak pohancha hai.</p>
+        <p className="mt-3 leading-relaxed">Yaad rahe: delivery 4 din mein hoti hai aur parcel TCS, LCS waghera courier se aata hai.</p>
+        <a href={waUrl("Assalam-o-Alaikum! Mujhe apne order ki maloomat chahiye. Mera order number / naam ye hai: ")} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-extrabold uppercase tracking-wide text-white transition hover:bg-[#1eb856]">
+          <WhatsAppIcon className="h-5 w-5" /> WhatsApp par order maloom karein
+        </a></>) },
+      "size-chart": { title: "Size Chart", intro: "Har product ke available sizes usi product ke page par likhe hote hain. Neeche woh tamam sizes hain jo hamare catalog mein milte hain.", body: (<>
+        {catalogReady && catalogSizes.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5">
+            {catalogSizes.map((s) => <span key={s} className="min-w-11 border border-[var(--line)] bg-white px-3 py-2 text-center font-bold">{s}</span>)}
+          </div>
+        ) : <p className="font-semibold text-[var(--muted)]">Sizes load ho rahe hain…</p>}
+        <p className="mt-4 leading-relaxed">Size samajh na aaye ya fitting ka sawal ho to order se pehle WhatsApp par pooch lein — hum sahi size choose karne mein madad kar dein ge. Aur agar size phir bhi theek na aaye to 1 haftay ke andar exchange ho jata hai.</p>
+        {waBtn}</>) },
+      "store-locations": { title: "Store Locations", intro: "Seeman Stylo ek online store hai — dukaan aap ke mobile mein hai.", body: (<>
+        <p className="leading-relaxed">Hamari koi physical dukaan nahi jahan aana pare — saari shopping is website aur WhatsApp se hoti hai. Parcel <b>Dera Ismail Khan</b> se dispatch hota hai aur <b>poore Pakistan</b> mein free delivery hoti hai, 4 din ke andar.</p>
+        {contactLines}{waBtn}</>) },
+      discount: { title: "Discount Policy", intro: "Sale wale products par purani price kaat kar nayi price saaf likhi hoti hai.", body: (<>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Har product par jo price likhi hai, wohi final price hai — delivery bhi free hai, upar se koi charges nahi.</li>
+          <li>Sale products par discount % bhi product ke saath likha hota hai.</li>
+          <li>Khaas offers ke liye neeche email subscribe karein ya WhatsApp par poochein.</li>
+        </ul>{waBtn}</>) },
+      privacy: { title: "Privacy Policy", intro: "Aap ki maloomat sirf aap ke order ke liye istemal hoti hai.", body: (<>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Order ke liye diya gaya naam, mobile number aur address sirf order confirm karne aur parcel pohanchane ke liye istemal hota hai.</li>
+          <li>Hum aap ki maloomat kisi ko bechte nahi hain.</li>
+          <li>Apni maloomat ke baray mein sawal ho to WhatsApp ya email par rabta karein.</li>
+        </ul>{contactLines}</>) },
+      terms: { title: "Terms of Service", intro: "Seeman Stylo se order karne ki bunyadi shartein.", body: (<>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Har product ki price website par saaf likhi hai; delivery bilkul free hai aur 4 din mein hoti hai.</li>
+          <li>Payment Cash on Delivery, EasyPaisa, UPaisa ya SadaPay se ho sakti hai.</li>
+          <li>Exchange/wapsi 1 haftay ke andar WhatsApp par rabta kar ke ho sakti hai.</li>
+          <li>Order confirm honay ke baad parcel Dera Ismail Khan se TCS, LCS waghera courier ke zariye poore Pakistan mein bheja jata hai.</li>
+        </ul>{waBtn}</>) },
+    };
+    const entry = pages[page] || pages.contact;
+    return (
+      <div className="pt-2">
+        <button onClick={() => goHome()} className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-extrabold ring-1 ring-[var(--line)] hover:ring-[var(--pink)]">
+          <ArrowLeft className="h-4 w-4" /> Wapas shopping par
+        </button>
+        <article className="pop mt-4 rounded-3xl bg-white p-5 ring-1 ring-[var(--line)] sm:p-8">
+          <h1 className="font-display text-3xl font-black">{entry.title}</h1>
+          <p className="mt-2 text-[15px] font-semibold leading-relaxed text-[var(--muted)]">{entry.intro}</p>
+          <div className="mt-5 text-[15px] leading-relaxed">{entry.body}</div>
+        </article>
+      </div>
+    );
+  }
+
   const sidebar = (
     <div className="flex h-full flex-col gap-4 overflow-y-auto p-3.5">
       <nav aria-label="Shop menu">
@@ -366,7 +675,7 @@ export default function App() {
         {!catalogReady && <p className="text-sm font-semibold text-[var(--muted)]">Categories load ho rahi hain…</p>}
         {catalogReady && visibleCategoryTree.map((cat) => (
           <div key={cat.audience} className="mb-3">
-            <button onClick={() => { setAudience(cat.audience); setSub(""); setMenu("All"); setSidebarOpen(false); }} className="text-[15px] font-extrabold uppercase tracking-wide text-[var(--pink-dark)]">{cat.audience} Category</button>
+            <button onClick={() => { goHome(); setAudience(cat.audience); setSub(""); setMenu("All"); setSidebarOpen(false); }} className="text-[15px] font-extrabold uppercase tracking-wide text-[var(--pink-dark)]">{cat.audience} Category</button>
             {cat.groups.map((g) => (
               <div key={g.group} className="mt-1 pl-2">
                 <p className="text-sm font-bold">{g.group}</p>
@@ -412,7 +721,7 @@ export default function App() {
     <div data-safe-area-inset-root className="min-h-screen overflow-x-clip bg-[var(--surface)]" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}>
       {/* Top sale strip */}
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 bg-[var(--pink)] px-3 py-1 text-center text-xs font-bold tracking-wide text-white">
-        <span>🔥 SALE — khaas discounts · Cash on Delivery poore Pakistan mein</span>
+        <span>🔥 SALE — khaas discounts · FREE Delivery · Cash on Delivery poore Pakistan mein</span>
         <a href={SHOP.phoneHref} target="_blank" rel="noopener" className="inline-flex items-center gap-1 underline underline-offset-2"><Phone className="h-3.5 w-3.5" /> {SHOP.phoneDisplay}</a>
       </div>
 
@@ -459,10 +768,11 @@ export default function App() {
         </aside>
 
         <main className="min-w-0 flex-1 px-3 pb-12 pt-3 sm:px-4">
+          {route.kind === "page" ? renderPolicy(route.page) : route.kind === "product" ? renderProduct(route.id) : (<>
           {/* Audience tabs */}
           <div className="flex flex-wrap items-center gap-2">
             {visibleAudiences.map((a) => (
-              <button key={a} onClick={() => { setAudience(a); setSub(""); if (menu === "Kids" && a !== "Kids") setMenu("All"); else if (menu !== "All" && a !== "All" && !PRODUCTS.some((p) => p.audience === a && p.tags.includes(menu))) setMenu("All"); }} className={`rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide ${audience === a ? "bg-[var(--ink)] text-white" : "bg-white ring-1 ring-[var(--line)] hover:ring-[var(--pink)]"}`}>
+              <button key={a} onClick={() => { goHome(); setAudience(a); setSub(""); if (menu === "Kids" && a !== "Kids") setMenu("All"); else if (menu !== "All" && a !== "All" && !PRODUCTS.some((p) => p.audience === a && p.tags.includes(menu))) setMenu("All"); }} className={`rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide ${audience === a ? "bg-[var(--ink)] text-white" : "bg-white ring-1 ring-[var(--line)] hover:ring-[var(--pink)]"}`}>
                 {a === "All" ? "Sab" : a}
               </button>
             ))}
@@ -494,9 +804,9 @@ export default function App() {
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {[
-                      { icon: <Truck className="h-5 w-5" />, t: "Tez Delivery", s: "Poore Pakistan" },
+                      { icon: <Truck className="h-5 w-5" />, t: "Free Delivery", s: "4 din · poore Pakistan" },
                       { icon: <ShieldCheck className="h-5 w-5" />, t: "COD Available", s: "Paisay delivery par" },
-                      { icon: <RefreshCcw className="h-5 w-5" />, t: "Easy Exchange", s: "Size ka masla ho to" },
+                      { icon: <RefreshCcw className="h-5 w-5" />, t: "Easy Exchange", s: "1 haftay ke andar" },
                       { icon: <Headset className="h-5 w-5" />, t: "WhatsApp Support", s: SHOP.phoneDisplay },
                     ].map((f) => (
                       <div key={f.t} className="rounded-2xl bg-white/15 p-3 backdrop-blur-sm">
@@ -548,6 +858,7 @@ export default function App() {
                     <div className="relative overflow-hidden rounded-xl" style={{ background: p.tile }}>
                       {p.tags.includes("Online Exclusive") && <span className="absolute left-0 top-0 z-10 bg-[var(--pink)] px-2 py-1 text-[11px] font-bold text-white">Online Exclusives</span>}
                       {p.old && <span className="absolute right-0 top-0 z-10 rounded-bl-lg bg-[var(--pink)] px-2 py-1 text-[11px] font-black text-white">-{off}% OFF</span>}
+                      <button onClick={() => openProduct(p.id)} className="block w-full cursor-pointer" aria-label={p.name + " ki tafseel dekhein"}>
                       {p.img ? (
                         <img src={p.img} alt={p.name} className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
                       ) : (
@@ -556,11 +867,12 @@ export default function App() {
                           <span className="text-sm font-extrabold uppercase tracking-widest text-[var(--muted)] [overflow-wrap:anywhere]">{p.sub}</span>
                         </div>
                       )}
+                      </button>
                       <button onClick={() => setQuick(p)} className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-1.5 bg-[var(--pink)] py-2 text-sm font-semibold text-white transition hover:bg-[var(--pink-dark)]">
                         <Eye className="h-4 w-4" /> Quick view
                       </button>
                     </div>
-                    <h2 className="mt-2 text-center text-xs font-semibold uppercase leading-snug tracking-[0.1em] [overflow-wrap:anywhere]">{p.name}</h2>
+                    <h2 className="mt-2 text-center text-xs font-semibold uppercase leading-snug tracking-[0.1em] [overflow-wrap:anywhere]"><button onClick={() => openProduct(p.id)} className="hover:text-[var(--pink)]">{p.name}</button></h2>
                     <p className="mt-1 text-center text-xs font-bold uppercase tracking-wider text-[var(--muted)]">{p.audience} · {p.group}</p>
                     <p className="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-2 text-sm">
                       {p.old && <span className="font-bold text-[var(--red)] line-through">{rs(p.old)}</span>}
@@ -642,7 +954,7 @@ export default function App() {
                 <p className="text-xs font-bold uppercase tracking-[0.25em]">Information</p>
                 <ul className="mt-3 space-y-2">
                   {INFO_LINKS.map((l) => (
-                    <li key={l}><button onClick={() => setToast(l + " jald aa raha hai — filhaal shopping jaari rakhein.")} className="text-left text-sm text-[var(--muted)] hover:text-[var(--pink)]">{l}</button></li>
+                    <li key={l.label}><button onClick={() => openPage(l.page)} className="text-left text-sm text-[var(--muted)] hover:text-[var(--pink)]">{l.label}</button></li>
                   ))}
                 </ul>
               </div>
@@ -650,7 +962,7 @@ export default function App() {
                 <p className="text-xs font-bold uppercase tracking-[0.25em]">About</p>
                 <ul className="mt-3 space-y-2">
                   {ABOUT_LINKS.map((l) => (
-                    <li key={l}><button onClick={() => setToast(l + " jald aa raha hai — filhaal shopping jaari rakhein.")} className="text-left text-sm text-[var(--muted)] hover:text-[var(--pink)]">{l}</button></li>
+                    <li key={l.label}><button onClick={() => l.page ? openPage(l.page) : setToast(l.label + " jald aa raha hai — filhaal shopping jaari rakhein.")} className="text-left text-sm text-[var(--muted)] hover:text-[var(--pink)]">{l.label}</button></li>
                   ))}
                 </ul>
               </div>
@@ -659,7 +971,7 @@ export default function App() {
                 <ul className="mt-3 space-y-2">
                   {[
                     { label: "Sab Kuch", fn: () => pickMenu("All") },
-                    { label: "Women Shoes", fn: () => { setAudience("Ladies"); setMenu("Shoes"); setSub(""); } },
+                    { label: "Women Shoes", fn: () => { goHome(); setAudience("Ladies"); setMenu("Shoes"); setSub(""); } },
                     { label: "Bags", fn: () => pickMenu("Bags") },
                     { label: "Kids", fn: () => pickMenu("Kids") },
                     { label: "Accessories", fn: () => pickMenu("Accessories") },
@@ -704,6 +1016,7 @@ export default function App() {
             </p>
             )}
           </footer>
+          </>)}
         </main>
       </div>
 
@@ -738,7 +1051,7 @@ export default function App() {
                     {placedOrder.items.map((item, i) => (
                       <p key={i} className="flex justify-between gap-3 py-0.5"><span className="[overflow-wrap:anywhere]">{item.name} ({item.size}) × {item.qty}</span><b>{rs(item.price * item.qty)}</b></p>
                     ))}
-                    <p className="flex justify-between gap-3 py-0.5"><span>Delivery (COD)</span><b>Rs.250</b></p>
+                    <p className="flex justify-between gap-3 py-0.5"><span>Delivery</span><b className="text-[var(--green)]">FREE</b></p>
                     <p className="mt-2 flex justify-between gap-3 border-t border-white pt-2 text-base font-black"><span>Total (delivery par dein)</span><span>{rs(placedOrder.total)}</span></p>
                     <p className="mt-2 text-[var(--muted)] [overflow-wrap:anywhere]">{placedOrder.address}, {placedOrder.city} · {placedOrder.phone}</p>
                   </div>
@@ -751,8 +1064,8 @@ export default function App() {
                   <div className="mt-3 rounded-xl bg-[var(--pink-soft)] p-3.5 text-sm">
                     {cart.map((l) => { const p = PRODUCTS.find((x) => x.id === l.id)!; return (
                       <p key={l.key} className="flex justify-between gap-3 py-0.5"><span className="[overflow-wrap:anywhere]">{p.name} ({l.size}) × {l.qty}</span><b>{rs(p.price * l.qty)}</b></p> ); })}
-                    <p className="flex justify-between gap-3 py-0.5"><span>Delivery (COD)</span><b>Rs.250</b></p>
-                    <p className="mt-1.5 flex justify-between gap-3 border-t border-white pt-1.5 font-black"><span>Total</span><span>{rs(cartTotal + 250)}</span></p>
+                    <p className="flex justify-between gap-3 py-0.5"><span>Delivery</span><b className="text-[var(--green)]">FREE</b></p>
+                    <p className="mt-1.5 flex justify-between gap-3 border-t border-white pt-1.5 font-black"><span>Total</span><span>{rs(cartTotal)}</span></p>
                   </div>
                   <div className="mt-4 space-y-3">
                     <label className="block text-sm font-bold">Poora Naam *
@@ -773,9 +1086,17 @@ export default function App() {
                   </div>
                   {orderError && <p className="pop mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-bold text-[var(--red)] [overflow-wrap:anywhere]">{orderError}</p>}
                   <button onClick={placeOrder} disabled={placing} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--pink)] py-3.5 text-base font-extrabold uppercase tracking-wide text-white hover:bg-[var(--pink-dark)] disabled:opacity-60">
-                    <Truck className="h-5 w-5" /> {placing ? "Order bhej raha hai…" : "Order Confirm Karein — " + rs(cartTotal + 250)}
+                    <Truck className="h-5 w-5" /> {placing ? "Order bhej raha hai…" : "Order Confirm Karein — " + rs(cartTotal)}
                   </button>
-                  <p className="mt-2 text-center text-xs font-semibold text-[var(--muted)]">Paisay delivery par dein (Cash on Delivery). Order ke baad hum call kar ke confirm kareinge.</p>
+                  <div className="mt-3 rounded-xl ring-1 ring-[var(--line)] p-3.5 text-sm">
+                    <p className="font-black">Payment tareeqay:</p>
+                    <p className="mt-1 font-semibold">💵 Cash on Delivery — paisay parcel milne par dein</p>
+                    {PAYMENTS.map((pay) => (
+                      <p key={pay.name} className="mt-0.5 flex justify-between gap-3 font-semibold"><span>{pay.name}</span><b className="tracking-wide">{pay.number}</b></p>
+                    ))}
+                    <p className="mt-1.5 text-xs font-semibold text-[var(--muted)]">Delivery FREE hai · 4 din mein milega · Exchange/wapsi 1 haftay ke andar</p>
+                  </div>
+                  <p className="mt-2 text-center text-xs font-semibold text-[var(--muted)]">Order ke baad hum call kar ke confirm kareinge.</p>
                   <a href={waUrl(cartWaText())} target="_blank" rel="noopener" className="mb-2 mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-sm font-extrabold uppercase tracking-wide text-white transition hover:bg-[#1eb856]">
                     <WhatsAppIcon className="h-5 w-5" /> Ya WhatsApp par Order Karein
                   </a>
@@ -811,15 +1132,15 @@ export default function App() {
                     })}
                   </ul>
                   <div className="mt-4 border-t border-[var(--line)] pt-4">
-                    <p className="flex justify-between text-base font-bold"><span>Delivery (COD)</span><span className="text-[var(--green)]">Rs.250</span></p>
-                    <p className="mt-1 flex justify-between text-xl font-black"><span>Total</span><span>{rs(cartTotal + 250)}</span></p>
+                    <p className="flex justify-between text-base font-bold"><span>Delivery</span><span className="text-[var(--green)]">FREE</span></p>
+                    <p className="mt-1 flex justify-between text-xl font-black"><span>Total</span><span>{rs(cartTotal)}</span></p>
                     <button onClick={() => { setNotice(""); setOrderError(""); setCheckoutStep("form"); }}
                       className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--pink)] py-3 text-base font-extrabold uppercase tracking-wide text-white hover:bg-[var(--pink-dark)]"><Truck className="h-5 w-5" /> Checkout — Order Karein</button>
                     <a href={waUrl(cartWaText())} target="_blank" rel="noopener"
                       className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-base font-extrabold uppercase tracking-wide text-white transition hover:bg-[#1eb856]">
                       <WhatsAppIcon className="h-5 w-5" /> Cart WhatsApp par Bhejein
                     </a>
-                    <p className="mt-2 text-center text-xs font-semibold text-[var(--muted)]">Cash on Delivery · Sawal ho to call karein <a href={SHOP.phoneHref} target="_blank" rel="noopener" className="text-[var(--pink)] underline">{SHOP.phoneDisplay}</a></p>
+                    <p className="mt-2 text-center text-xs font-semibold text-[var(--muted)]">Free delivery · Cash on Delivery, EasyPaisa, UPaisa, SadaPay · Sawal ho to call karein <a href={SHOP.phoneHref} target="_blank" rel="noopener" className="text-[var(--pink)] underline">{SHOP.phoneDisplay}</a></p>
                   </div>
                 </>
               )}
@@ -859,8 +1180,12 @@ export default function App() {
                     </div>
                   </>
                 )}
+                <button onClick={() => { const id = quick.id; setQuick(null); openProduct(id); }}
+                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-3 font-extrabold uppercase tracking-wide ring-2 ring-[var(--ink)] transition hover:ring-[var(--pink)] hover:text-[var(--pink)]">
+                  <Eye className="h-5 w-5" /> Poori Tafseel Dekhein
+                </button>
                 <button onClick={() => { addToCart(quick); setQuick(null); setCartOpen(true); }}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--pink)] py-3 font-extrabold uppercase tracking-wide text-white hover:bg-[var(--pink-dark)]">
+                  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--pink)] py-3 font-extrabold uppercase tracking-wide text-white hover:bg-[var(--pink-dark)]">
                   <Check className="h-5 w-5" /> Add to Cart
                 </button>
                 <a href={waUrl(productWaText(quick))} target="_blank" rel="noopener"
