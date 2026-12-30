@@ -40,14 +40,14 @@ const MENU = ["Sale", "Shoes", "Apparels", "Bags", "Accessories", "Kids"];
 // Neeche wali prices base prices hain, customer ko base + 2000 dikhega.
 const PROFIT = 1000;
 const PRODUCTS_BASE: Product[] = [
-  { id: "khussa", name: "Embroidered Leather Khussa for Women", audience: "Ladies", group: "Foot Wear", sub: "Khussa", price: 1199, old: 2400, sizes: ["36", "37", "38", "39", "40", "41"], tags: ["Sale", "Online Exclusive", "Shoes", "Summer"], img: khussaImg, tile: "#ffe3f1", note: "Rang-birangi karhai, naram sole — mehndi aur Eid ke liye best." },
-  { id: "peshawari", name: "Brown Leather Peshawari Chappal", audience: "Men", group: "Foot Wear", sub: "Peshawari Chapli", price: 2499, old: 3999, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes", "Summer"], img: peshawariImg, tile: "#f3e2cf", note: "Asli leather, mazboot silai — roz ke istemal ke liye." },
-  { id: "kids-sneakers", name: "Colorful Kids Sneakers", audience: "Kids", group: "Foot Wear", sub: "Shoes", price: 1999, old: 2999, sizes: ["28", "30", "32", "34"], tags: ["Sale", "New In", "Shoes", "Kids", "Summer"], img: kidsSneakersImg, tile: "#e0f2fe", note: "Halke aur comfortable — school aur khel dono ke liye." },
-  { id: "shalwar-qameez", name: "Men Shalwar Qameez — Premium Cotton", audience: "Men", group: "Dresses", sub: "Shalwar Qameez", price: 4499, old: 6499, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels", "Online Exclusive"], img: shalwarImg, tile: "#e7f0e4", note: "Naram cotton, saaf silai — Jummah aur dawat dono ke liye." },
-  { id: "charsadda", name: "Charsadda Chappal — Double Sole", audience: "Men", group: "Foot Wear", sub: "Charsadda Chapli", price: 2199, old: 3200, sizes: ["40", "41", "42", "43"], tags: ["Sale", "Shoes"], tile: "#efe0d2", note: "Double sole, zyada aram aur zyada chalne wali." },
-  { id: "men-boots", name: "Men Leather Boots", audience: "Men", group: "Foot Wear", sub: "Boots", price: 5499, old: 7999, sizes: ["41", "42", "43", "44"], tags: ["Sale", "Shoes", "Winters"], tile: "#e8ddd5", note: "Sardi aur barish ke liye garam, mazboot grip." },
-  { id: "men-shoes", name: "Men Running Shoes", audience: "Men", group: "Foot Wear", sub: "Shoes", price: 3999, sizes: ["40", "41", "42", "43", "44"], tags: ["New In", "Shoes", "Summer"], tile: "#dbeafe", note: "Breathable mesh, halka weight." },
-  { id: "men-chapal", name: "Men Daily Chapal", audience: "Men", group: "Foot Wear", sub: "Chapal", price: 999, old: 1499, sizes: ["40", "41", "42", "43"], tags: ["Sale", "Shoes", "Summer"], tile: "#fef3c7", note: "Ghar aur bazaar ke liye aram-deh chapal." },
+  { id: "khussa", name: "Embroidered Leather Khussa for Women", audience: "Ladies", group: "Footwear", sub: "Khussa", price: 1199, old: 2400, sizes: ["36", "37", "38", "39", "40", "41"], tags: ["Sale", "Online Exclusive", "Shoes", "Summer"], img: khussaImg, tile: "#ffe3f1", note: "Rang-birangi karhai, naram sole — mehndi aur Eid ke liye best." },
+  { id: "peshawari", name: "Brown Leather Peshawari Chappal", audience: "Men", group: "Footwear", sub: "Peshawari Chapli", price: 2499, old: 3999, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes", "Summer"], img: peshawariImg, tile: "#f3e2cf", note: "Asli leather, mazboot silai — roz ke istemal ke liye." },
+  { id: "kids-sneakers", name: "Colorful Kids Sneakers", audience: "Kids", group: "Footwear", sub: "Shoes", price: 1999, old: 2999, sizes: ["28", "30", "32", "34"], tags: ["Sale", "New In", "Shoes", "Kids", "Summer"], img: kidsSneakersImg, tile: "#e0f2fe", note: "Halke aur comfortable — school aur khel dono ke liye." },
+  { id: "shalwar-qameez", name: "Men Shalwar Kameez — Premium Cotton", audience: "Men", group: "Dresses", sub: "Shalwar Kameez", price: 4499, old: 6499, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels", "Online Exclusive"], img: shalwarImg, tile: "#e7f0e4", note: "Naram cotton, saaf silai — Jummah aur dawat dono ke liye." },
+  { id: "charsadda", name: "Charsadda Chappal — Double Sole", audience: "Men", group: "Footwear", sub: "Charsadda Chapli", price: 2199, old: 3200, sizes: ["40", "41", "42", "43"], tags: ["Sale", "Shoes"], tile: "#efe0d2", note: "Double sole, zyada aram aur zyada chalne wali." },
+  { id: "men-boots", name: "Men Leather Boots", audience: "Men", group: "Footwear", sub: "Boots", price: 5499, old: 7999, sizes: ["41", "42", "43", "44"], tags: ["Sale", "Shoes", "Winters"], tile: "#e8ddd5", note: "Sardi aur barish ke liye garam, mazboot grip." },
+  { id: "men-shoes", name: "Men Running Shoes", audience: "Men", group: "Footwear", sub: "Shoes", price: 3999, sizes: ["40", "41", "42", "43", "44"], tags: ["New In", "Shoes", "Summer"], tile: "#dbeafe", note: "Breathable mesh, halka weight." },
+  { id: "men-chapal", name: "Men Daily Chappal", audience: "Men", group: "Footwear", sub: "Chappal", price: 999, old: 1499, sizes: ["40", "41", "42", "43"], tags: ["Sale", "Shoes", "Summer"], tile: "#fef3c7", note: "Ghar aur bazaar ke liye aram-deh chappal." },
   { id: "shirt", name: "Men Formal Shirt", audience: "Men", group: "Dresses", sub: "Shirts", price: 1999, old: 2799, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels"], tile: "#e0e7ff", note: "Office ke liye wrinkle-free shirt." },
   { id: "pant", name: "Men Dress Pant", audience: "Men", group: "Dresses", sub: "Pant", price: 2499, sizes: ["30", "32", "34", "36"], tags: ["Apparels", "New In"], tile: "#e5e7eb", note: "Stretch fabric, perfect fitting." },
   { id: "jacket", name: "Men Winter Jacket", audience: "Men", group: "Dresses", sub: "Jackets", price: 5999, old: 8999, sizes: ["M", "L", "XL"], tags: ["Sale", "Apparels", "Winters"], tile: "#dbeafe", note: "Garam lining, hawa rokne wali jacket." },
@@ -60,24 +60,24 @@ const PRODUCTS_BASE: Product[] = [
   { id: "facewash", name: "Face Wash — Oil Control", audience: "Men", group: "Cosmetics", sub: "Face Wash", price: 649, old: 899, tags: ["Sale", "Summer"], tile: "#dcfce7", note: "Chehra fresh aur oil-free rakhe." },
   { id: "cream", name: "Whitening Cream", audience: "Men", group: "Cosmetics", sub: "Whitening Cream", price: 899, old: 1299, tags: ["Sale", "Online Exclusive"], tile: "#fdf2f8", note: "Rozana istemal ke liye halki cream." },
   { id: "vest-set", name: "Cotton Vest & Shorts Set", audience: "Men", group: "Under Garments", sub: "Under Garments", price: 1199, old: 1699, sizes: ["M", "L", "XL"], tags: ["Sale", "Under Garments", "Summer"], tile: "#f8fafc", note: "100% cotton, garmi mein aram-deh." },
-  { id: "sandal", name: "Ladies Fancy Sandal", audience: "Ladies", group: "Foot Wear", sub: "Sandle", price: 1799, old: 2599, sizes: ["36", "37", "38", "39", "40"], tags: ["Sale", "Shoes", "Summer"], tile: "#ffe4e6", note: "Party aur roz ke liye chamakdar sandal." },
-  { id: "pumps", name: "Ladies Pumps Heels", audience: "Ladies", group: "Foot Wear", sub: "Pumps", price: 2999, sizes: ["36", "37", "38", "39"], tags: ["New In", "Shoes", "Online Exclusive"], tile: "#fae8ff", note: "Elegant heel, aram-deh sole." },
-  { id: "slippers", name: "Ladies Home Slippers", audience: "Ladies", group: "Foot Wear", sub: "Slippers", price: 999, old: 1399, sizes: ["36", "37", "38", "39"], tags: ["Sale", "Shoes"], tile: "#fef3c7", note: "Naram sole, ghar ke liye best." },
-  { id: "ladies-sneakers", name: "Ladies Sneakers", audience: "Ladies", group: "Foot Wear", sub: "Sneakers", price: 3499, old: 4799, sizes: ["36", "37", "38", "39", "40"], tags: ["Sale", "New In", "Shoes", "Summer"], tile: "#e0f2fe", note: "Walk aur gym ke liye halke sneakers." },
-  { id: "ladies-shoes", name: "Ladies Daily Shoes", audience: "Ladies", group: "Foot Wear", sub: "Shoes", price: 2299, sizes: ["36", "37", "38", "39"], tags: ["Shoes", "New In"], tile: "#ffedd5", note: "Poora din aram se pehnein." },
+  { id: "sandal", name: "Ladies Fancy Sandal", audience: "Ladies", group: "Footwear", sub: "Sandal", price: 1799, old: 2599, sizes: ["36", "37", "38", "39", "40"], tags: ["Sale", "Shoes", "Summer"], tile: "#ffe4e6", note: "Party aur roz ke liye chamakdar sandal." },
+  { id: "pumps", name: "Ladies Pumps Heels", audience: "Ladies", group: "Footwear", sub: "Pumps", price: 2999, sizes: ["36", "37", "38", "39"], tags: ["New In", "Shoes", "Online Exclusive"], tile: "#fae8ff", note: "Elegant heel, aram-deh sole." },
+  { id: "slippers", name: "Ladies Home Slippers", audience: "Ladies", group: "Footwear", sub: "Slippers", price: 999, old: 1399, sizes: ["36", "37", "38", "39"], tags: ["Sale", "Shoes"], tile: "#fef3c7", note: "Naram sole, ghar ke liye best." },
+  { id: "ladies-sneakers", name: "Ladies Sneakers", audience: "Ladies", group: "Footwear", sub: "Sneakers", price: 3499, old: 4799, sizes: ["36", "37", "38", "39", "40"], tags: ["Sale", "New In", "Shoes", "Summer"], tile: "#e0f2fe", note: "Walk aur gym ke liye halke sneakers." },
+  { id: "ladies-shoes", name: "Ladies Daily Shoes", audience: "Ladies", group: "Footwear", sub: "Shoes", price: 2299, sizes: ["36", "37", "38", "39"], tags: ["Shoes", "New In"], tile: "#ffedd5", note: "Poora din aram se pehnein." },
   { id: "handbag", name: "Ladies Hand Bag", audience: "Ladies", group: "Bags", sub: "Bags", price: 3999, old: 5999, tags: ["Sale", "Bags", "Online Exclusive"], tile: "#ffe3f1", note: "Bara size, mobile aur makeup ke liye alag pocket." },
   { id: "perfume", name: "Long Lasting Perfume", audience: "Ladies", group: "Fragrances", sub: "Fragrances", price: 2799, old: 3999, tags: ["Sale", "Fragrances", "Online Exclusive"], tile: "#f3e8ff", note: "Poora din rehne wali khushbu." },
-  { id: "kids-shoes", name: "Kids School Shoes", audience: "Kids", group: "Foot Wear", sub: "Shoes", price: 1699, old: 2299, sizes: ["28", "30", "32", "34"], tags: ["Sale", "Shoes", "Kids"], tile: "#e5e7eb", note: "Mazboot sole, school ke liye." },
-  { id: "kids-chapal", name: "Kids Chapal", audience: "Kids", group: "Foot Wear", sub: "Chapal", price: 899, old: 1199, sizes: ["26", "28", "30", "32"], tags: ["Sale", "Shoes", "Kids", "Summer"], tile: "#fef9c3", note: "Halki aur rang-birangi chapal." },
-  { id: "kids-boots", name: "Kids Winter Boots", audience: "Kids", group: "Foot Wear", sub: "Boots", price: 2499, old: 3499, sizes: ["28", "30", "32"], tags: ["Sale", "Shoes", "Kids", "Winters"], tile: "#dbeafe", note: "Sardi mein paon garam rakhein." },
+  { id: "kids-shoes", name: "Kids School Shoes", audience: "Kids", group: "Footwear", sub: "Shoes", price: 1699, old: 2299, sizes: ["28", "30", "32", "34"], tags: ["Sale", "Shoes", "Kids"], tile: "#e5e7eb", note: "Mazboot sole, school ke liye." },
+  { id: "kids-chapal", name: "Kids Chappal", audience: "Kids", group: "Footwear", sub: "Chappal", price: 899, old: 1199, sizes: ["26", "28", "30", "32"], tags: ["Sale", "Shoes", "Kids", "Summer"], tile: "#fef9c3", note: "Halki aur rang-birangi chappal." },
+  { id: "kids-boots", name: "Kids Winter Boots", audience: "Kids", group: "Footwear", sub: "Boots", price: 2499, old: 3499, sizes: ["28", "30", "32"], tags: ["Sale", "Shoes", "Kids", "Winters"], tile: "#dbeafe", note: "Sardi mein paon garam rakhein." },
   { id: "kids-pant-shirt", name: "Kids Pant Shirt Set", audience: "Kids", group: "Dresses", sub: "Pant Shirt", price: 1899, old: 2699, sizes: ["4Y", "6Y", "8Y", "10Y"], tags: ["Sale", "Apparels", "Kids"], tile: "#dcfce7", note: "Party ke liye ready set." },
   { id: "kids-shalwar", name: "Kids Shalwar Kameez", audience: "Kids", group: "Dresses", sub: "Shalwar Kameez", price: 2199, sizes: ["4Y", "6Y", "8Y", "10Y"], tags: ["Apparels", "Kids", "New In"], tile: "#ffedd5", note: "Eid ke liye naram cotton." },
   // ---- Stylo feed: baqi sab items (shoes, dresses, shirts, pants, watches, bags, sab kuch) ----
-  { id: "men-formal-shoes", name: "Men Formal Leather Shoes", audience: "Men", group: "Foot Wear", sub: "Shoes", price: 4499, old: 6499, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes"], tile: "#e8ddd5", note: "Office aur shadi ke liye chamakdar leather." },
-  { id: "men-loafers", name: "Men Loafers", audience: "Men", group: "Foot Wear", sub: "Shoes", price: 3499, old: 4999, sizes: ["40", "41", "42", "43"], tags: ["Sale", "Shoes"], tile: "#f3e2cf", note: "Bina lace, asaan pehenne wale loafers." },
-  { id: "men-sandal", name: "Men Leather Sandal", audience: "Men", group: "Foot Wear", sub: "Chapal", price: 1799, old: 2499, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes", "Summer"], tile: "#fef3c7", note: "Garmi ke liye hawa-daar sandal." },
-  { id: "kurta", name: "Men Kurta — Wash & Wear", audience: "Men", group: "Dresses", sub: "Shalwar Qameez", price: 2999, old: 3999, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels"], tile: "#e7f0e4", note: "Saaf silai, roz aur Jummah ke liye." },
-  { id: "waistcoat", name: "Men Waistcoat", audience: "Men", group: "Dresses", sub: "Jackets", price: 3499, old: 4799, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels"], tile: "#e0e7ff", note: "Shalwar qameez ke upar royal look." },
+  { id: "men-formal-shoes", name: "Men Formal Leather Shoes", audience: "Men", group: "Footwear", sub: "Shoes", price: 4499, old: 6499, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes"], tile: "#e8ddd5", note: "Office aur shadi ke liye chamakdar leather." },
+  { id: "men-loafers", name: "Men Loafers", audience: "Men", group: "Footwear", sub: "Shoes", price: 3499, old: 4999, sizes: ["40", "41", "42", "43"], tags: ["Sale", "Shoes"], tile: "#f3e2cf", note: "Bina lace, asaan pehenne wale loafers." },
+  { id: "men-sandal", name: "Men Leather Sandal", audience: "Men", group: "Footwear", sub: "Chappal", price: 1799, old: 2499, sizes: ["40", "41", "42", "43", "44"], tags: ["Sale", "Shoes", "Summer"], tile: "#fef3c7", note: "Garmi ke liye hawa-daar sandal." },
+  { id: "kurta", name: "Men Kurta — Wash & Wear", audience: "Men", group: "Dresses", sub: "Shalwar Kameez", price: 2999, old: 3999, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels"], tile: "#e7f0e4", note: "Saaf silai, roz aur Jummah ke liye." },
+  { id: "waistcoat", name: "Men Waistcoat", audience: "Men", group: "Dresses", sub: "Jackets", price: 3499, old: 4799, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels"], tile: "#e0e7ff", note: "Shalwar kameez ke upar royal look." },
   { id: "jeans", name: "Men Jeans Pant — Slim Fit", audience: "Men", group: "Dresses", sub: "Pant", price: 2799, old: 3799, sizes: ["30", "32", "34", "36"], tags: ["Sale", "Apparels"], tile: "#dbeafe", note: "Stretch denim, perfect fitting." },
   { id: "tshirt", name: "Men T-Shirt — Cotton", audience: "Men", group: "Dresses", sub: "Shirts", price: 1299, old: 1899, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels", "Summer"], tile: "#fef9c3", note: "Naram cotton, garmi ke liye best." },
   { id: "polo", name: "Men Polo Shirt", audience: "Men", group: "Dresses", sub: "Shirts", price: 1699, old: 2399, sizes: ["S", "M", "L", "XL"], tags: ["Sale", "Apparels"], tile: "#dcfce7", note: "Collar wali smart polo." },
@@ -95,12 +95,12 @@ const PRODUCTS_BASE: Product[] = [
   { id: "laptop-bag", name: "Laptop Bag", audience: "Men", group: "Bags", sub: "Bags", price: 3999, old: 5499, tags: ["Sale", "Bags"], tile: "#e5e7eb", note: "Laptop ke liye padded hifazat." },
   { id: "travel-bag", name: "Travel Bag — Bara Size", audience: "Men", group: "Bags", sub: "Bags", price: 4499, old: 6499, tags: ["Sale", "Bags"], tile: "#ffedd5", note: "Safar ke liye mazboot bara bag." },
   { id: "kurti", name: "Ladies Kurti — Printed", audience: "Ladies", group: "Dresses", sub: "Kurti", price: 2499, old: 3499, sizes: ["S", "M", "L"], tags: ["Sale", "Apparels"], tile: "#ffe3f1", note: "Rang-birangi print, naram kapra." },
-  { id: "three-piece", name: "Ladies 3 Piece Suit", audience: "Ladies", group: "Dresses", sub: "3 Piece Suit", price: 5499, old: 7999, sizes: ["S", "M", "L"], tags: ["Sale", "Apparels", "Online Exclusive"], tile: "#fae8ff", note: "Qameez, shalwar aur dupatta — pura set." },
+  { id: "three-piece", name: "Ladies 3 Piece Suit", audience: "Ladies", group: "Dresses", sub: "3 Piece Suit", price: 5499, old: 7999, sizes: ["S", "M", "L"], tags: ["Sale", "Apparels", "Online Exclusive"], tile: "#fae8ff", note: "Kameez, shalwar aur dupatta — pura set." },
   { id: "abaya", name: "Ladies Abaya", audience: "Ladies", group: "Dresses", sub: "Abaya", price: 3999, old: 5499, sizes: ["52", "54", "56"], tags: ["Sale", "Apparels"], tile: "#f1f5f9", note: "Naram georgette, saaf silai." },
   { id: "ladies-shawl", name: "Ladies Shawl", audience: "Ladies", group: "Dresses", sub: "Shawl", price: 1499, old: 2199, tags: ["Sale", "Apparels", "Winters"], tile: "#ffe4e6", note: "Sardi ke liye garam shawl." },
   { id: "ladies-jeans", name: "Ladies Jeans Pant", audience: "Ladies", group: "Dresses", sub: "Pant", price: 2799, old: 3799, sizes: ["28", "30", "32", "34"], tags: ["Sale", "Apparels"], tile: "#dbeafe", note: "Stretch denim, aram-deh fitting." },
   { id: "ladies-top", name: "Ladies Top / T-Shirt", audience: "Ladies", group: "Dresses", sub: "Shirts", price: 1499, old: 2099, sizes: ["S", "M", "L"], tags: ["Sale", "Apparels", "Summer"], tile: "#fef9c3", note: "Roz ke liye halki aur naram." },
-  { id: "ladies-boots", name: "Ladies Winter Boots", audience: "Ladies", group: "Foot Wear", sub: "Boots", price: 4499, old: 6299, sizes: ["36", "37", "38", "39", "40"], tags: ["Sale", "Shoes", "Winters"], tile: "#e8ddd5", note: "Sardi mein garam aur stylish." },
+  { id: "ladies-boots", name: "Ladies Winter Boots", audience: "Ladies", group: "Footwear", sub: "Boots", price: 4499, old: 6299, sizes: ["36", "37", "38", "39", "40"], tags: ["Sale", "Shoes", "Winters"], tile: "#e8ddd5", note: "Sardi mein garam aur stylish." },
   { id: "ladies-watch", name: "Ladies Wrist Watch", audience: "Ladies", group: "Accessories", sub: "Watches", price: 3999, old: 5999, tags: ["Sale", "Accessories"], tile: "#ffe3f1", note: "Chamakdar dial, tohfe ke liye best." },
   { id: "clutch", name: "Ladies Clutch Purse", audience: "Ladies", group: "Bags", sub: "Bags", price: 2499, old: 3499, tags: ["Sale", "Bags"], tile: "#fae8ff", note: "Shadi aur party ke liye chamakdar clutch." },
   { id: "shoulder-bag", name: "Ladies Shoulder Bag", audience: "Ladies", group: "Bags", sub: "Bags", price: 3499, old: 4999, tags: ["Sale", "Bags"], tile: "#ffe4e6", note: "Roz ke istemal ke liye mazboot bag." },
@@ -108,7 +108,7 @@ const PRODUCTS_BASE: Product[] = [
   { id: "bangles", name: "Bangles Set (Chooriyan)", audience: "Ladies", group: "Accessories", sub: "Jewellery", price: 1299, old: 1999, sizes: ["2.4", "2.6", "2.8"], tags: ["Sale", "Accessories"], tile: "#ffe3f1", note: "Rang-birangi chooriyon ka set." },
   { id: "makeup-kit", name: "Makeup Kit — Complete Set", audience: "Ladies", group: "Cosmetics", sub: "Makeup", price: 1999, old: 2999, tags: ["Sale", "Accessories"], tile: "#fdf2f8", note: "Foundation, lipstick, powder — sab ek kit mein." },
   { id: "lipstick", name: "Lipstick Set — 6 Shades", audience: "Ladies", group: "Cosmetics", sub: "Makeup", price: 999, old: 1499, tags: ["Sale", "Accessories"], tile: "#ffe4e6", note: "Har mauqe ke liye alag rang." },
-  { id: "kids-sandal", name: "Kids Sandal", audience: "Kids", group: "Foot Wear", sub: "Chapal", price: 1199, old: 1699, sizes: ["26", "28", "30", "32"], tags: ["Sale", "Shoes", "Kids", "Summer"], tile: "#fef9c3", note: "Garmi ke liye hawa-daar sandal." },
+  { id: "kids-sandal", name: "Kids Sandal", audience: "Kids", group: "Footwear", sub: "Chappal", price: 1199, old: 1699, sizes: ["26", "28", "30", "32"], tags: ["Sale", "Shoes", "Kids", "Summer"], tile: "#fef9c3", note: "Garmi ke liye hawa-daar sandal." },
   { id: "kids-tshirt", name: "Kids T-Shirt", audience: "Kids", group: "Dresses", sub: "Pant Shirt", price: 999, old: 1499, sizes: ["4Y", "6Y", "8Y", "10Y"], tags: ["Sale", "Apparels", "Kids", "Summer"], tile: "#dcfce7", note: "Naram cotton, rang-birangi print." },
   { id: "kids-jeans", name: "Kids Jeans Pant", audience: "Kids", group: "Dresses", sub: "Pant Shirt", price: 1599, old: 2299, sizes: ["4Y", "6Y", "8Y", "10Y"], tags: ["Sale", "Apparels", "Kids"], tile: "#dbeafe", note: "Mazboot denim, khel ke liye." },
   { id: "kids-frock", name: "Girls Frock — Party Wear", audience: "Kids", group: "Dresses", sub: "Frock", price: 2299, old: 3199, sizes: ["4Y", "6Y", "8Y", "10Y"], tags: ["Sale", "Apparels", "Kids"], tile: "#ffe3f1", note: "Party ke liye pyari si frock." },
@@ -127,18 +127,18 @@ let PRODUCTS: Product[] = PRODUCTS_BASE.map((p) => ({
 
 const CATEGORY_TREE: { audience: Audience; groups: { group: string; subs: string[] }[] }[] = [
   { audience: "Men", groups: [
-    { group: "Foot Wear", subs: ["Shoes", "Boots", "Chapal", "Peshawari Chapli", "Charsadda Chapli"] },
-    { group: "Dresses", subs: ["Pant", "Shirts", "Shalwar Qameez", "Jackets", "Shawl", "Kambal"] },
+    { group: "Footwear", subs: ["Shoes", "Boots", "Chappal", "Peshawari Chapli", "Charsadda Chapli"] },
+    { group: "Dresses", subs: ["Pant", "Shirts", "Shalwar Kameez", "Jackets", "Shawl", "Kambal"] },
     { group: "Accessories", subs: ["Caps", "Glasses", "Watches", "Rings"] },
     { group: "Bags & Fragrances", subs: ["Bags", "Fragrances"] },
   ]},
   { audience: "Ladies", groups: [
-    { group: "Foot Wear", subs: ["Sandle", "Shoes", "Khussa", "Slippers", "Sneakers", "Pumps", "Boots"] },
+    { group: "Footwear", subs: ["Sandal", "Shoes", "Khussa", "Slippers", "Sneakers", "Pumps", "Boots"] },
     { group: "Dresses", subs: ["Unstitched Suits", "Kurti", "3 Piece Suit", "Abaya", "Pant", "Shirts"] },
     { group: "Bags & Accessories", subs: ["Bags", "Watches", "Jewellery", "Makeup", "Fragrances"] },
   ]},
   { audience: "Kids", groups: [
-    { group: "Foot Wear", subs: ["Shoes", "Chapal", "Boots"] },
+    { group: "Footwear", subs: ["Shoes", "Chappal", "Boots"] },
     { group: "Dresses", subs: ["Pant Shirt", "Shalwar Kameez", "Frock", "Jackets"] },
     { group: "Bags & Accessories", subs: ["Bags", "Caps", "Watches"] },
   ]},
@@ -160,6 +160,19 @@ const ABOUT_LINKS = ["Our Story", "Career@Seeman Stylo", "Contact Us", "Blogs", 
 
 const rs = (n: number) => "Rs." + n.toLocaleString("en-PK");
 
+// Feed se aane wale naam bhi ek hi spelling mein dikhayein
+const fixSpelling = (s: string) => s
+  .replace(/Foot Wear/g, "Footwear")
+  .replace(/Sandle/g, "Sandal")
+  .replace(/Chapal/g, "Chappal")
+  .replace(/Qameez/g, "Kameez");
+
+// Category/sub filter ka ek hi match rule — counts aur grid dono yehi use karte hain
+function matchesSub(p: Product, sub: string) {
+  return !sub || (sub === "Unstitched Suits" && p.id.startsWith("mustafa:")) || p.sub === sub ||
+    p.name.toLowerCase().includes(sub.toLowerCase().replace(/s$/, ""));
+}
+
 // WhatsApp order — shop ka number 03414006443 (international: 92 341 4006443)
 const WA_NUMBER = "923414006443";
 const waUrl = (text: string) => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
@@ -177,7 +190,7 @@ type CartLine = { key: string; id: string; size: string; qty: number };
 
 function TileIcon({ group, small }: { group: string; small?: boolean }) {
   const cls = (small ? "h-8 w-8" : "h-16 w-16") + " text-[var(--pink)] opacity-70";
-  if (group === "Foot Wear") return <Footprints className={cls} />;
+  if (group === "Footwear") return <Footprints className={cls} />;
   if (group === "Dresses" || group === "Under Garments") return <Shirt className={cls} />;
   if (group === "Accessories") return <Glasses className={cls} />;
   if (group === "Bags") return <ShoppingBag className={cls} />;
@@ -210,27 +223,37 @@ export default function App() {
   const [ordersError, setOrdersError] = useState("");
 
   const [feedVersion, setFeedVersion] = useState(0);
+  const [catalogReady, setCatalogReady] = useState(false);
+  const [ownerMode, setOwnerMode] = useState(() => typeof window !== "undefined" && window.location.hash === "#owner");
   const [limit, setLimit] = useState(40);
   useEffect(() => {
     fetch("./products.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : []))
       .then((list: Product[]) => {
-        if (!Array.isArray(list) || !list.length) return;
-        const a = list.filter((p) => p.id.startsWith("mustafa:"));
-        const b = list.filter((p) => !p.id.startsWith("mustafa:"));
-        PRODUCTS = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
-        setCart((c) => c.filter((l) => list.some((p) => p.id === l.id)));
-        setFeedVersion((v) => v + 1);
+        if (Array.isArray(list) && list.length) {
+          const clean = list.map((p) => ({ ...p, group: fixSpelling(p.group || ""), sub: fixSpelling(p.sub || ""), name: fixSpelling(p.name || "") }));
+          const a = clean.filter((p) => p.id.startsWith("mustafa:"));
+          const b = clean.filter((p) => !p.id.startsWith("mustafa:"));
+          PRODUCTS = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
+          setCart((c) => c.filter((l) => clean.some((p) => p.id === l.id)));
+          setFeedVersion((v) => v + 1);
+        }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setCatalogReady(true));
   }, []);
   useEffect(() => setLimit(40), [menu, audience, sub, query, sort]);
+  useEffect(() => {
+    const onHash = () => setOwnerMode(window.location.hash === "#owner");
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   const filtered = useMemo(() => {
     let list = PRODUCTS.filter((p) =>
       (menu === "All" || p.tags.includes(menu)) &&
       (audience === "All" || p.audience === audience) &&
-      (!sub || (sub === "Unstitched Suits" && p.id.startsWith("mustafa:")) || p.sub === sub || p.name.toLowerCase().includes(sub.toLowerCase().replace(/s$/, ""))) &&
+      matchesSub(p, sub) &&
       (!query.trim() || (p.name + " " + p.sub + " " + p.audience).toLowerCase().includes(query.trim().toLowerCase()))
     );
     if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
@@ -238,6 +261,21 @@ export default function App() {
     if (sort === "discount") list = [...list].sort((a, b) => ((b.old ?? b.price) - b.price) - ((a.old ?? a.price) - a.price));
     return list;
   }, [menu, audience, sub, query, sort, feedVersion]);
+
+  // Khaali categories/menu chhupayein — counts asal catalog se
+  const audienceCount = (a: Audience) => PRODUCTS.filter((p) => p.audience === a).length;
+  const menuCount = (m: string) => PRODUCTS.filter((p) => p.tags.includes(m)).length;
+  const visibleMenu = MENU.filter((m) => !catalogReady || menuCount(m) > 0);
+  const visibleTopNav = TOP_NAV.filter((i) => !catalogReady || i.value === "All" || menuCount(i.value) > 0);
+  const visibleAudiences = (["All", "Men", "Ladies", "Kids"] as const).filter((a) => a === "All" || !catalogReady || audienceCount(a) > 0);
+  const visibleCategoryTree = CATEGORY_TREE
+    .map((cat) => ({
+      audience: cat.audience,
+      groups: cat.groups
+        .map((g) => ({ group: g.group, subs: g.subs.filter((s) => PRODUCTS.some((p) => p.audience === cat.audience && matchesSub(p, s))) }))
+        .filter((g) => g.subs.length > 0),
+    }))
+    .filter((cat) => cat.groups.length > 0);
 
   const cartCount = cart.reduce((s, l) => s + l.qty, 0);
   const cartTotal = cart.reduce((s, l) => s + (PRODUCTS.find((p) => p.id === l.id)?.price ?? 0) * l.qty, 0);
@@ -254,7 +292,7 @@ export default function App() {
     return "Assalam-o-Alaikum! Mujhe ye order karna hai:\n\n" + lines + "\n\nDelivery: Rs.250\nTotal: " + rs(cartTotal + 250) + "\n\n— Seeman Stylo website se";
   }
 
-  function pickMenu(m: string) { setMenu(m); setSub(""); if (m === "Kids") setAudience("Kids"); setSidebarOpen(false); }
+  function pickMenu(m: string) { setMenu(m); setSub(""); setAudience(m === "Kids" ? "Kids" : "All"); setSidebarOpen(false); }
   function pickSub(a: Audience, s: string) { setAudience(a); setSub(s); setMenu("All"); setSidebarOpen(false); }
   function addToCart(p: Product) {
     const size = sizes[p.id] ?? p.sizes?.[0] ?? "Standard";
@@ -315,7 +353,7 @@ export default function App() {
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted)]">Menu</p>
         <ul className="space-y-0.5">
           <li><button onClick={() => pickMenu("All")} className={`w-full rounded-lg px-3 py-1.5 text-left text-sm font-semibold ${menu === "All" && !sub ? "bg-[var(--pink)] text-white" : "hover:bg-[var(--pink-soft)]"}`}>Sab Kuch (All)</button></li>
-          {MENU.map((m) => (
+          {visibleMenu.map((m) => (
             <li key={m}>
               <button onClick={() => pickMenu(m)} className={`w-full rounded-lg px-3 py-1.5 text-left text-sm font-semibold ${menu === m ? "bg-[var(--pink)] text-white" : m === "Sale" ? "text-[var(--pink)] hover:bg-[var(--pink-soft)]" : "hover:bg-[var(--pink-soft)]"}`}>{m === "Apparels" ? "Dresses" : m}</button>
             </li>
@@ -325,7 +363,8 @@ export default function App() {
 
       <div>
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted)]">Categories</p>
-        {CATEGORY_TREE.map((cat) => (
+        {!catalogReady && <p className="text-sm font-semibold text-[var(--muted)]">Categories load ho rahi hain…</p>}
+        {catalogReady && visibleCategoryTree.map((cat) => (
           <div key={cat.audience} className="mb-3">
             <button onClick={() => { setAudience(cat.audience); setSub(""); setMenu("All"); setSidebarOpen(false); }} className="text-[15px] font-extrabold uppercase tracking-wide text-[var(--pink-dark)]">{cat.audience} Category</button>
             {cat.groups.map((g) => (
@@ -373,7 +412,7 @@ export default function App() {
     <div data-safe-area-inset-root className="min-h-screen overflow-x-clip bg-[var(--surface)]" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}>
       {/* Top sale strip */}
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 bg-[var(--pink)] px-3 py-1 text-center text-xs font-bold tracking-wide text-white">
-        <span>🔥 SALE — 60% tak OFF · Cash on Delivery poore Pakistan mein</span>
+        <span>🔥 SALE — khaas discounts · Cash on Delivery poore Pakistan mein</span>
         <a href={SHOP.phoneHref} target="_blank" rel="noopener" className="inline-flex items-center gap-1 underline underline-offset-2"><Phone className="h-3.5 w-3.5" /> {SHOP.phoneDisplay}</a>
       </div>
 
@@ -397,7 +436,7 @@ export default function App() {
 
         {/* Top menu row — desktop, pic style */}
         <nav className="hidden flex-wrap items-center justify-center gap-x-6 gap-y-1 px-5 pb-2 text-xs font-bold uppercase tracking-wide lg:flex" aria-label="Top menu">
-          {TOP_NAV.map((item) => (
+          {visibleTopNav.map((item) => (
             <button key={item.label} onClick={() => pickMenu(item.value)}
               className={`${menu === item.value ? "underline underline-offset-4" : "hover:underline hover:underline-offset-4"} ${item.tone === "pink" ? "text-[var(--pink)]" : item.tone === "light" ? "text-[#f06292]" : "text-[var(--ink)]"}`}>
               {item.label}
@@ -422,8 +461,8 @@ export default function App() {
         <main className="min-w-0 flex-1 px-3 pb-12 pt-3 sm:px-4">
           {/* Audience tabs */}
           <div className="flex flex-wrap items-center gap-2">
-            {(["All", "Men", "Ladies", "Kids"] as const).map((a) => (
-              <button key={a} onClick={() => { setAudience(a); setSub(""); }} className={`rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide ${audience === a ? "bg-[var(--ink)] text-white" : "bg-white ring-1 ring-[var(--line)] hover:ring-[var(--pink)]"}`}>
+            {visibleAudiences.map((a) => (
+              <button key={a} onClick={() => { setAudience(a); setSub(""); if (menu === "Kids" && a !== "Kids") setMenu("All"); else if (menu !== "All" && a !== "All" && !PRODUCTS.some((p) => p.audience === a && p.tags.includes(menu))) setMenu("All"); }} className={`rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide ${audience === a ? "bg-[var(--ink)] text-white" : "bg-white ring-1 ring-[var(--line)] hover:ring-[var(--pink)]"}`}>
                 {a === "All" ? "Sab" : a}
               </button>
             ))}
@@ -478,10 +517,10 @@ export default function App() {
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
             <h1 className="font-display text-[clamp(1.4rem,4.5vw,2.1rem)] font-black leading-none">
-              {sub ? sub : menu === "All" ? (audience === "All" ? "All Shopping" : audience + " Category") : menu}
+              {sub ? sub : menu === "All" ? (audience === "All" ? "Ladies Suits, Shoes & Bags — COD Pakistan" : audience + " Category") : menu === "Apparels" ? "Dresses" : menu}
               {sub && <span className="text-[var(--pink)]"> · {audience}</span>}
             </h1>
-            <p className="text-sm font-semibold text-[var(--muted)]">{filtered.length} products</p>
+            <p className="text-sm font-semibold text-[var(--muted)]">{catalogReady ? filtered.length + " products" : "Products load ho rahe hain…"}</p>
           </div>
           {(sub || query) && (
             <button onClick={() => { setSub(""); setQuery(""); }} className="mt-2 rounded-full bg-[var(--pink-soft)] px-3 py-1 text-sm font-bold text-[var(--pink-dark)]">
@@ -489,7 +528,12 @@ export default function App() {
             </button>
           )}
 
-          {filtered.length === 0 ? (
+          {!catalogReady ? (
+            <div className="mt-10 rounded-2xl bg-white p-8 text-center ring-1 ring-[var(--line)]" role="status" aria-live="polite">
+              <p className="text-lg font-bold">Products load ho rahe hain…</p>
+              <p className="mt-1 text-sm font-semibold text-[var(--muted)]">Ek lamha rukain, asal catalog aa raha hai.</p>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="mt-10 rounded-2xl bg-white p-8 text-center ring-1 ring-[var(--line)]">
               <p className="text-lg font-bold">Is filter mein koi product nahi mila.</p>
               <button onClick={() => { pickMenu("All"); setAudience("All"); setQuery(""); }} className="mt-3 rounded-full bg-[var(--pink)] px-5 py-2.5 font-bold text-white">Sab products dekhein</button>
@@ -544,17 +588,19 @@ export default function App() {
             </div>
           )}
 
-          {filtered.length > limit && (
+          {catalogReady && filtered.length > limit && (
             <button onClick={() => setLimit(limit + 40)} className="mx-auto mt-8 block rounded-full bg-[var(--pink)] px-6 py-2.5 font-bold text-white">Aur products dikhayein</button>
           )}
 
           {/* Showing + progress — pic style */}
+          {catalogReady && (
           <div className="mt-12">
             <p className="text-center text-sm text-[var(--muted)]">Showing {Math.min(limit, filtered.length)} of {PRODUCTS.length} total</p>
             <div className="mx-auto mt-3 h-1.5 max-w-md overflow-hidden rounded-full bg-[var(--pink-soft)]">
               <div className="h-full rounded-full bg-[var(--pink)] transition-all" style={{ width: Math.max(8, Math.round((filtered.length / PRODUCTS.length) * 100)) + "%" }} />
             </div>
           </div>
+          )}
 
           {/* How to order */}
           <section className="mt-14 rounded-3xl bg-white p-6 ring-1 ring-[var(--line)] sm:p-8">
@@ -650,11 +696,13 @@ export default function App() {
             </div>
             <img src={logoImg} alt="Seeman Stylo — Shop Smart, Live Better" className="logo-blend mx-auto mt-10 h-24 w-auto max-w-[88vw] object-contain sm:h-28" />
             <p className="mt-2 text-center text-xs text-[var(--muted)]">© 2026 Seeman Stylo | All Rights Reserved · {SHOP.phoneDisplay}</p>
+            {ownerMode && (
             <p className="mt-3 text-center">
               <button onClick={loadOrders} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold ring-1 ring-[var(--line)] transition hover:text-[var(--pink)] hover:ring-[var(--pink)]">
                 <ClipboardList className="h-4 w-4" /> Shop Owner — Orders Dekhein
               </button>
             </p>
+            )}
           </footer>
         </main>
       </div>
